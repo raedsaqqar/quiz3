@@ -1,0 +1,1781 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التعلم التفاعلي | أسواق الغاز الدولية ومنتدى الدول المصدرة للغاز</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================== المتغيرات العامة ==================== */
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #66bb6a;
+            --primary-dark: #1b5e20;
+            --secondary: #43a047;
+            --bg-main: #e8f5e9;
+            --bg-light: #f1f8e9;
+            --bg-white: #ffffff;
+            --text-dark: #000000;
+            --text-gray: #555555;
+            --border: #a5d6a7;
+            --success: #4caf50;
+            --error: #f44336;
+            --warning: #ff9800;
+            --gold: #d4af37;
+        }
+
+        /* ==================== الإعدادات العامة ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ==================== إخفاء/إظهار الأقسام ==================== */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== صفحة الغلاف ==================== */
+        #coverSection {
+            display: block;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .cover-logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .cover-title {
+            font-size: 2.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .cover-school {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cover-description {
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .input-group {
+            max-width: 400px;
+            margin: 20px auto;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid white;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-family: 'Cairo', sans-serif;
+            background: rgba(255, 255, 255, 0.95);
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            transform: scale(1.02);
+        }
+
+        #errorMsg {
+            display: none;
+            background: var(--error);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 400px;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ==================== أقسام الوحدات ==================== */
+        .unit-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .unit-badge {
+            font-size: 3em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .unit-title {
+            font-size: 2em;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .unit-subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* ==================== صندوق المحتوى ==================== */
+        .content-box {
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 0 0 15px 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-box h3 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--border);
+        }
+
+        .text-content {
+            font-size: 1.15em;
+            line-height: 2;
+            color: var(--text-dark);
+            text-align: justify;
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        /* ==================== الجداول ==================== */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border: 1px solid var(--border);
+            font-size: 1em;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        .comparison-table tr:hover {
+            background: #c8e6c9;
+        }
+
+        /* ==================== SVG ==================== */
+        .svg-container {
+            width: 100%;
+            overflow-x: auto;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .svg-container svg {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ==================== الأسئلة ==================== */
+        .question-card {
+            background: white;
+            border: 3px solid var(--border);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+
+        .q-number {
+            background: var(--bg-light);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            border: 2px solid var(--border);
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            text-align: right;
+            font-size: 1.1em;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: var(--bg-light);
+            transition: width 0.3s;
+            z-index: 0;
+        }
+
+        .option-btn:hover:not(:disabled)::before {
+            width: 100%;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .option-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .option-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .option-btn.correct {
+            background: #c8e6c9;
+            border-color: var(--success);
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            background: #ffcdd2;
+            border-color: var(--error);
+        }
+
+        /* ==================== التغذية الراجعة ==================== */
+        #feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 700;
+            animation: slideDown 0.5s;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback-correct {
+            background: #c8e6c9;
+            color: #1b5e20;
+            border: 3px solid var(--success);
+        }
+
+        .feedback-wrong {
+            background: #ffcdd2;
+            color: #b71c1c;
+            border: 3px solid var(--error);
+        }
+
+        .feedback-explanation {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid rgba(0, 0, 0, 0.1);
+            font-weight: 400;
+            font-size: 0.95em;
+        }
+
+        /* ==================== أزرار التنقل ==================== */
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #nextQuestionBtn,
+        #nextUnitBtn,
+        #finishBtn {
+            display: none;
+        }
+
+        /* ==================== صفحة النتيجة ==================== */
+        .result-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 4em;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .result-percentage {
+            font-size: 2em;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .result-grade {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: var(--bg-light);
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        /* ==================== الشهادة ==================== */
+        #certificateCanvas {
+            display: none;
+            max-width: 100%;
+            height: auto;
+            margin: 30px auto;
+            border: 5px solid var(--gold);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        #downloadCertBtn {
+            display: none;
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        #downloadCertBtn:hover {
+            background: #b8860b;
+            transform: scale(1.05);
+        }
+
+        /* ==================== لوحة المعلم ==================== */
+        .teacher-dashboard {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-stat {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .dashboard-stat-number {
+            font-size: 2.5em;
+            font-weight: 900;
+        }
+
+        .dashboard-stat-label {
+            font-size: 1em;
+            margin-top: 10px;
+            opacity: 0.95;
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .students-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+        }
+
+        .students-table td {
+            padding: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .students-table tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        /* ==================== التذييل ==================== */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: var(--primary-dark);
+            color: white;
+            margin-top: 50px;
+            font-size: 0.95em;
+        }
+
+        .footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* ==================== Responsive ==================== */
+        @media (max-width: 768px) {
+            .cover-title {
+                font-size: 1.8em;
+            }
+
+            .unit-title {
+                font-size: 1.5em;
+            }
+
+            .question-text {
+                font-size: 1.1em;
+            }
+
+            .result-score {
+                font-size: 3em;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .content-box {
+                padding: 20px;
+            }
+
+            .question-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cover-title {
+                font-size: 1.5em;
+            }
+
+            .btn-primary {
+                padding: 15px 30px;
+                font-size: 1.1em;
+            }
+
+            .option-btn {
+                font-size: 1em;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== صفحة الغلاف ==================== -->
+    <div class="section" id="coverSection">
+        <div class="cover-logo">🎓</div>
+        <h1 class="cover-title" id="activityTitle">أسواق الغاز الدولية ومنتدى الدول المصدرة للغاز</h1>
+        <p class="cover-school">🏫 مدرسة محمد بن راشد الحلقة الثالثة – بنين – دبي</p>
+        <p class="cover-description" id="activityDescription">
+            استعد لرحلة تعليمية تفاعلية في عالم أسواق الطاقة العالمية! ستتعلم عن أسعار النفط والغاز،
+            التطورات الاقتصادية، منتدى الدول المصدرة للغاز، والغاز الصخري الأمريكي. تحتوي الرحلة على
+            5 وحدات تعليمية مع 25 سؤالاً متنوعاً، وستحصل على شهادة إنجاز احترافية.
+        </p>
+
+        <div class="input-group">
+            <label for="studentName">اسم الطالب *</label>
+            <input type="text" id="studentName" placeholder="أدخل اسمك الكامل" required>
+        </div>
+
+        <div class="input-group">
+            <label for="studentGrade">الشعبة *</label>
+            <input type="text" id="studentGrade" placeholder="مثال: 12-1" required>
+        </div>
+
+        <div id="errorMsg">⚠️ يرجى إدخال جميع البيانات المطلوبة</div>
+
+        <button class="btn-primary" id="startBtn">ابدأ النشاط ▶</button>
+    </div>
+
+    <!-- ==================== الوحدات الخمس ==================== -->
+    <div id="unitsContainer"></div>
+
+    <!-- ==================== صفحة النتيجة ==================== -->
+    <div class="section" id="resultSection">
+        <div class="container">
+            <div class="result-container">
+                <h1 style="color: var(--primary); font-size: 2.5em; margin-bottom: 20px;">
+                    🎉 أحسنت! لقد أكملت النشاط
+                </h1>
+
+                <div class="result-score" id="finalScore">0</div>
+                <div class="result-percentage" id="finalPercentage">0%</div>
+                <div class="result-grade" id="finalGrade"></div>
+
+                <div class="result-stats">
+                    <div class="stat-box">
+                        <div class="stat-number" id="correctCount">0</div>
+                        <div class="stat-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="wrongCount">0</div>
+                        <div class="stat-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="timeTaken">0</div>
+                        <div class="stat-label">الوقت المستغرق</div>
+                    </div>
+                </div>
+
+                <canvas id="certificateCanvas"></canvas>
+                <button id="downloadCertBtn">📥 تحميل الشهادة</button>
+
+                <div class="navigation-buttons" style="margin-top: 30px;">
+                    <button class="btn-secondary" onclick="location.reload()">🔄 بدء نشاط جديد</button>
+                    <button class="btn-secondary" onclick="showTeacherDashboard()">👨‍🏫 لوحة المعلم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== لوحة المعلم ==================== -->
+    <div class="section" id="teacherSection">
+        <div class="container">
+            <div class="teacher-dashboard">
+                <h1 style="color: var(--primary); text-align: center; margin-bottom: 30px;">
+                    👨‍🏫 لوحة تحكم المعلم
+                </h1>
+
+                <div class="dashboard-stats" id="dashboardStats"></div>
+
+                <h2 style="color: var(--primary); margin: 30px 0 20px;">📊 سجل الطلاب</h2>
+                <div style="overflow-x: auto;">
+                    <table class="students-table" id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>الاسم</th>
+                                <th>الشعبة</th>
+                                <th>الدرجة</th>
+                                <th>النسبة</th>
+                                <th>التقييم</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="navigation-buttons" style="margin-top: 30px;">
+                    <button class="btn-secondary" onclick="clearAllData()">🗑️ مسح جميع البيانات</button>
+                    <button class="btn-secondary" onclick="showSection('resultSection')">⬅️ رجوع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== التذييل ==================== -->
+    <div class="footer">
+        تصميم: <a href="#">رائد السقار</a> |
+        🎓 مدرسة محمد بن راشد الحلقة الثالثة – بنين – دبي |
+        2025
+    </div>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        // ==================== بنية البيانات الأساسية ====================
+        const appState = {
+            currentUnit: 0,
+            currentQuestion: 0,
+            answeredInUnit: 0,
+            answers: [],
+            score: 0,
+            studentName: '',
+            studentGrade: '',
+            startTime: null
+        };
+
+        // ==================== بيانات الوحدات ====================
+        const units = [{
+                id: 1,
+                title: "الوحدة الأولى: أسعار النفط والاقتصاد العالمي",
+                bloomLevel: "تذكّر",
+                badge: "📘",
+                emoji: "🛢️",
+                contentType: "text",
+                content: `
+                    <strong>ديناميات الاقتصاد العالمي ومرونة الطلب على الطاقة</strong><br><br>
+                    
+                    شهدت أسواق الطاقة العالمية تحولات جذرية في العقدين الماضيين، حيث أصبح الاقتصاد العالمي أقل تأثراً بتقلبات أسعار النفط مقارنة بالعقود السابقة. يعود ذلك إلى عدة عوامل رئيسية أبرزها الابتكار التكنولوجي في قطاعات الطاقة المختلفة، وتحسين كفاءة استهلاك الطاقة، وتنويع مصادر الطاقة البديلة.
+                    
+                    <br><br>أدى انخفاض أسعار النفط في عام 2014م إلى تأثيرات اقتصادية متباينة على الدول المنتجة والمستهلكة. فبينما واجهت الدول المصدرة تحديات في إيراداتها، استفادت الدول المستهلكة من انخفاض تكاليف الطاقة. كما أثر ذلك على مستويات الاستثمار في قطاع الطاقة وخاصة في المشاريع ذات التكلفة العالية.
+                    
+                    <br><br>تلعب منظمة أوبك دوراً محورياً في استقرار أسواق النفط العالمية، حيث تضم 12 دولة عضواً تمتلك 40% من الإنتاج العالمي و70% من الاحتياطي العالمي للنفط. وتسعى المنظمة لتحقيق التوازن بين مصالح الدول المنتجة والمستهلكة من خلال سياسات الإنتاج المنسقة.
+                `,
+                questions: [{
+                        text: "ما النسبة المئوية التي تمتلكها دول منظمة أوبك من الاحتياطي العالمي للنفط؟",
+                        options: [
+                            "تمتلك دول أوبك حوالي سبعين في المائة من الاحتياطي العالمي للنفط الخام",
+                            "تمتلك دول أوبك حوالي أربعين في المائة من الاحتياطي العالمي للنفط الخام",
+                            "تمتلك دول أوبك حوالي خمسين في المائة من الاحتياطي العالمي للنفط الخام",
+                            "تمتلك دول أوبك حوالي ستين في المائة من الاحتياطي العالمي للنفط الخام"
+                        ],
+                        correctIndex: 0,
+                        explanation: "تمتلك الدول الأعضاء في منظمة أوبك 70% من الاحتياطي العالمي للنفط و40% من الإنتاج العالمي، مما يمنحها تأثيراً كبيراً في أسواق الطاقة العالمية."
+                    },
+                    {
+                        text: "في أي عام تأسست منظمة أوبك؟",
+                        options: [
+                            "تأسست منظمة الدول المصدرة للنفط أوبك في مدينة بغداد عام ألف وتسعمائة وستين",
+                            "تأسست منظمة الدول المصدرة للنفط أوبك في مدينة فيينا عام ألف وتسعمائة وخمسة وستين",
+                            "تأسست منظمة الدول المصدرة للنفط أوبك في مدينة الرياض عام ألف وتسعمائة وخمسة وخمسين",
+                            "تأسست منظمة الدول المصدرة للنفط أوبك في مدينة أبوظبي عام ألف وتسعمائة وسبعة وستين"
+                        ],
+                        correctIndex: 0,
+                        explanation: "تأسست منظمة أوبك في بغداد عام 1960م من طرف خمس دول: السعودية، إيران، العراق، الكويت وفنزويلا، ثم انتقل مقرها إلى فيينا."
+                    },
+                    {
+                        text: "ما العامل الرئيسي الذي جعل الاقتصاد العالمي أقل تأثراً بأسعار الطاقة؟",
+                        options: [
+                            "الابتكار التكنولوجي وتحسين الكفاءة في معظم قطاعات الطاقة وتنويع المصادر البديلة بشكل كبير",
+                            "زيادة الإنتاج النفطي العالمي وانخفاض تكاليف الاستخراج في جميع الدول المنتجة للنفط بشكل ملحوظ",
+                            "تقليل الاستهلاك العالمي للطاقة بشكل عام نتيجة للأزمات الاقتصادية المتكررة في العالم أجمع",
+                            "سيطرة الدول الصناعية الكبرى على مصادر الطاقة الرئيسية وتحكمها في الأسعار بشكل مباشر"
+                        ],
+                        correctIndex: 0,
+                        explanation: "الابتكار التكنولوجي في قطاعات الطاقة، وتحسين كفاءة الاستهلاك، وتنويع مصادر الطاقة البديلة جعلت الاقتصاد العالمي أكثر مرونة وأقل تأثراً بتقلبات أسعار النفط."
+                    },
+                    {
+                        text: "متى انضمت دولة الإمارات العربية المتحدة إلى منظمة أوبك؟",
+                        options: [
+                            "انضمت دولة الإمارات العربية المتحدة لمنظمة أوبك في عام ألف وتسعمائة وسبعة وستين ميلادية",
+                            "انضمت دولة الإمارات العربية المتحدة لمنظمة أوبك في عام ألف وتسعمائة وواحد وسبعين ميلادية",
+                            "انضمت دولة الإمارات العربية المتحدة لمنظمة أوبك في عام ألف وتسعمائة وخمسة وسبعين ميلادية",
+                            "انضمت دولة الإمارات العربية المتحدة لمنظمة أوبك في عام ألف وتسعمائة وثمانين ميلادية"
+                        ],
+                        correctIndex: 0,
+                        explanation: "انضمت دولة الإمارات العربية المتحدة إلى منظمة أوبك عام 1967م، وأصبحت عضواً فاعلاً في المنظمة وتساهم في قراراتها الاستراتيجية."
+                    },
+                    {
+                        text: "ما أثر انخفاض أسعار النفط عام 2014م على الدول المصدرة؟",
+                        options: [
+                            "واجهت الدول المصدرة للنفط تحديات كبيرة في إيراداتها وانخفاض مستويات الاستثمار الاقتصادي العام",
+                            "استفادت الدول المصدرة للنفط من ارتفاع الطلب العالمي وزيادة حصصها في السوق بشكل ملحوظ",
+                            "لم يكن لانخفاض أسعار النفط تأثير كبير على اقتصاديات الدول المصدرة بسبب تنوع مصادرها",
+                            "أدى انخفاض الأسعار إلى زيادة الاستثمارات الأجنبية في قطاع الطاقة بالدول المصدرة بشكل كبير"
+                        ],
+                        correctIndex: 0,
+                        explanation: "أدى انخفاض أسعار النفط عام 2014م إلى تحديات اقتصادية كبيرة للدول المصدرة، منها انخفاض الإيرادات وتراجع مستويات الاستثمار في المشاريع النفطية."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "الوحدة الثانية: أسعار الغاز والمنافسة",
+                bloomLevel: "فهم",
+                badge: "💡",
+                emoji: "⚡",
+                contentType: "text",
+                content: `
+                    <strong>المنافسة بين أنواع الوقود وتسارع سيولة الغاز</strong><br><br>
+                    
+                    يُعد الطلب على الغاز الطبيعي أكثر مرونة من الطلب على النفط، نظراً لوجود بدائل متعددة في قطاع الطاقة. تتنافس مصادر الطاقة المختلفة مثل الفحم، الطاقة النووية، والطاقة المتجددة مع الغاز الطبيعي في تلبية احتياجات السوق العالمية.
+                    
+                    <br><br>شهدت أسواق الغاز الطبيعي تطورات جوهرية في العقدين الماضيين، حيث طورت الأسواق المالية أدوات تداول أكثر سيولة للغاز. تشمل هذه الأدوات العقود الآجلة والمستقبلية التي تسمح بالتداول الافتراضي بين التجار دون الحاجة للحيازة الفعلية للغاز.
+                    
+                    <br><br>ظهر نموذج جديد لتسعير الغاز وفقاً للعرض والطلب، بدلاً من الربط التقليدي بأسعار النفط. هذا التحول شكّل عاملاً جديداً في ديناميات أسواق الغاز العالمية، وأدى إلى مزيد من التنافسية والشفافية في التسعير.
+                    
+                    <br><br>يختلف الغاز الطبيعي عن النفط في ارتفاع تكاليف النقل والتخزين، حيث يتطلب الغاز بنية تحتية معقدة من خطوط الأنابيب أو منشآت الغاز الطبيعي المسال. هذه التكاليف المرتفعة تؤثر بشكل مباشر على أسعار الغاز في الأسواق المختلفة.
+                `,
+                questions: [{
+                        text: "لماذا يُعد الطلب على الغاز الطبيعي أكثر مرونة من الطلب على النفط؟",
+                        options: [
+                            "بسبب توافر بدائل متعددة للطاقة يمكن استخدامها بدلاً من الغاز الطبيعي في قطاعات مختلفة",
+                            "بسبب انخفاض أسعار الغاز الطبيعي مقارنة بالنفط في جميع الأسواق العالمية دون استثناء",
+                            "بسبب سهولة نقل وتخزين الغاز الطبيعي مقارنة بالنفط الخام في جميع الظروف المناخية",
+                            "بسبب سيطرة عدد قليل من الدول على إنتاج الغاز مما يجعل السوق أكثر استقراراً"
+                        ],
+                        correctIndex: 0,
+                        explanation: "يُعد الطلب على الغاز أكثر مرونة لوجود بدائل طاقة متعددة مثل الفحم والطاقة النووية والمتجددة، مما يمنح المستهلكين خيارات أوسع."
+                    },
+                    {
+                        text: "ما الأدوات المالية التي طورتها أسواق الغاز لزيادة السيولة؟",
+                        options: [
+                            "العقود الآجلة والمستقبلية التي تسمح بالتداول الافتراضي للغاز بين التجار دون حيازة فعلية له",
+                            "شهادات الإيداع البنكية طويلة الأجل المرتبطة بأسعار الغاز في الأسواق الدولية المختلفة فقط",
+                            "الأسهم والسندات الصادرة عن شركات الطاقة العاملة في قطاع استخراج ونقل الغاز الطبيعي",
+                            "عقود التأمين على تقلبات أسعار الطاقة المتداولة في البورصات العالمية بشكل يومي ومستمر"
+                        ],
+                        correctIndex: 0,
+                        explanation: "طورت الأسواق المالية العقود الآجلة والمستقبلية للغاز، مما سمح بتداولات افتراضية أكثر سيولة دون الحاجة للحيازة الفعلية."
+                    },
+                    {
+                        text: "كيف تغير نموذج تسعير الغاز في الأسواق الحديثة؟",
+                        options: [
+                            "تحول من الربط بأسعار النفط إلى التسعير وفقاً لآليات العرض والطلب في الأسواق المختلفة",
+                            "تحول من التسعير الحكومي المباشر إلى التسعير الاحتكاري من قبل الشركات الكبرى فقط",
+                            "تحول من التسعير المحلي البحت إلى التسعير الموحد عالمياً لجميع أنواع الغاز الطبيعي",
+                            "تحول من التسعير اليومي المتغير إلى التسعير الثابت طويل الأجل لضمان استقرار الأسواق"
+                        ],
+                        correctIndex: 0,
+                        explanation: "ظهر نموذج جديد لتسعير الغاز وفقاً للعرض والطلب بدلاً من الربط التقليدي بأسعار النفط، مما زاد من مرونة وشفافية الأسواق."
+                    },
+                    {
+                        text: "ما الفرق الرئيسي بين الغاز الطبيعي والنفط من حيث التكاليف؟",
+                        options: [
+                            "تكاليف نقل وتخزين الغاز الطبيعي أعلى بكثير لحاجته لبنية تحتية معقدة من أنابيب ومنشآت",
+                            "تكاليف استخراج الغاز الطبيعي أقل بكثير من النفط في جميع المناطق الجغرافية دون استثناء",
+                            "تكاليف تكرير الغاز الطبيعي أعلى بسبب حاجته لمعالجة كيميائية معقدة قبل الاستخدام النهائي",
+                            "تكاليف التسويق والبيع للغاز الطبيعي منخفضة جداً مقارنة بالنفط في الأسواق العالمية المختلفة"
+                        ],
+                        correctIndex: 0,
+                        explanation: "يتطلب الغاز الطبيعي بنية تحتية معقدة ومكلفة من خطوط أنابيب أو منشآت الغاز المسال، مما يرفع تكاليف النقل والتخزين مقارنة بالنفط."
+                    },
+                    {
+                        text: "ما أثر الغاز الصخري الأمريكي على أسواق الطاقة العالمية؟",
+                        options: [
+                            "أدى إلى زيادة المعروض العالمي من الغاز وتغيير في توازنات القوى في أسواق الطاقة",
+                            "أدى إلى انخفاض كبير في أسعار النفط فقط دون تأثير ملموس على أسعار الغاز الطبيعي",
+                            "أدى إلى احتكار الولايات المتحدة لسوق الغاز العالمي وإضعاف منتجي الغاز التقليديين تماماً",
+                            "أدى إلى ارتفاع تكاليف الطاقة المتجددة وتراجع الاستثمارات في مصادر الطاقة النظيفة عالمياً"
+                        ],
+                        correctIndex: 0,
+                        explanation: "ثورة الغاز الصخري الأمريكي زادت المعروض العالمي من الغاز بشكل كبير، مما أثر على الأسعار وغيّر من ديناميات القوى في أسواق الطاقة."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "الوحدة الثالثة: منتدى الدول المصدرة للغاز",
+                bloomLevel: "تطبيق",
+                badge: "🔧",
+                emoji: "🌐",
+                contentType: "table",
+                content: `
+                    <h3>📊 منتدى الدول المصدرة للغاز (GECF)</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>المعيار</th>
+                                <th>التفاصيل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>سنة التأسيس</strong></td>
+                                <td>2001م في طهران</td>
+                            </tr>
+                            <tr>
+                                <td><strong>المقر الرئيسي</strong></td>
+                                <td>الدوحة، قطر</td>
+                            </tr>
+                            <tr>
+                                <td><strong>عدد الأعضاء</strong></td>
+                                <td>11 دولة عضو + 7 دول مراقبة</td>
+                            </tr>
+                            <tr>
+                                <td><strong>الحصة من الإنتاج</strong></td>
+                                <td>42% من الإنتاج العالمي للغاز</td>
+                            </tr>
+                            <tr>
+                                <td><strong>الحصة من الاحتياطي</strong></td>
+                                <td>70% من الاحتياطي العالمي</td>
+                            </tr>
+                            <tr>
+                                <td><strong>الدول الأعضاء الرئيسية</strong></td>
+                                <td>روسيا، إيران، قطر، فنزويلا، الجزائر، نيجيريا، بوليفيا، مصر، غينيا الاستوائية، ليبيا، الإمارات</td>
+                            </tr>
+                            <tr>
+                                <td><strong>الهدف الأساسي</strong></td>
+                                <td>تعزيز التعاون بين الدول المنتجة وضمان أمن الطلب واستقرار الأسعار</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `,
+                questions: [{
+                        text: "في أي مدينة تم عقد أول اجتماع لمنتدى الدول المصدرة للغاز؟",
+                        options: [
+                            "عُقد الاجتماع التأسيسي الأول لمنتدى الدول المصدرة للغاز في العاصمة الإيرانية طهران عام ألفين وواحد",
+                            "عُقد الاجتماع التأسيسي الأول لمنتدى الدول المصدرة للغاز في العاصمة القطرية الدوحة عام ألفين وخمسة",
+                            "عُقد الاجتماع التأسيسي الأول لمنتدى الدول المصدرة للغاز في العاصمة الروسية موسكو عام ألفين وثلاثة",
+                            "عُقد الاجتماع التأسيسي الأول لمنتدى الدول المصدرة للغاز في مدينة فيينا النمساوية عام ألفين وسبعة"
+                        ],
+                        correctIndex: 0,
+                        explanation: "انبثقت فكرة تأسيس منتدى الدول المصدرة للغاز في طهران عام 2001م، ثم انتقل مقره الدائم إلى الدوحة."
+                    },
+                    {
+                        text: "ما النسبة التي يمثلها أعضاء منتدى الدول المصدرة للغاز من الاحتياطي العالمي؟",
+                        options: [
+                            "يمتلك أعضاء منتدى الدول المصدرة للغاز نحو سبعين في المائة من الاحتياطي العالمي للغاز الطبيعي",
+                            "يمتلك أعضاء منتدى الدول المصدرة للغاز نحو خمسين في المائة من الاحتياطي العالمي للغاز الطبيعي",
+                            "يمتلك أعضاء منتدى الدول المصدرة للغاز نحو أربعين في المائة من الاحتياطي العالمي للغاز الطبيعي",
+                            "يمتلك أعضاء منتدى الدول المصدرة للغاز نحو ثمانين في المائة من الاحتياطي العالمي للغاز الطبيعي"
+                        ],
+                        correctIndex: 0,
+                        explanation: "تمتلك الدول الأعضاء في منتدى الدول المصدرة للغاز 70% من الاحتياطي العالمي و42% من الإنتاج العالمي."
+                    },
+                    {
+                        text: "ما الهدف الرئيسي من تأسيس منتدى الدول المصدرة للغاز؟",
+                        options: [
+                            "تعزيز التعاون بين الدول المنتجة وضمان أمن الطلب واستقرار الأسعار في الأسواق العالمية للغاز",
+                            "السيطرة الكاملة على أسعار الغاز العالمية وفرض حصص إنتاج ملزمة على جميع الدول الأعضاء",
+                            "منع الدول غير الأعضاء من دخول سوق الغاز العالمي وحماية مصالح المنتجين التقليديين فقط",
+                            "إنشاء احتكار عالمي للغاز يشبه منظمة أوبك ويتحكم بكامل سلسلة الإمداد والتوزيع العالمية"
+                        ],
+                        correctIndex: 0,
+                        explanation: "يهدف المنتدى إلى تعزيز التعاون بين الدول المنتجة، وتبادل الخبرات، وضمان أمن الطلب، واستقرار الأسعار، وليس احتكار السوق."
+                    },
+                    {
+                        text: "أين يقع المقر الدائم لمنتدى الدول المصدرة للغاز حالياً؟",
+                        options: [
+                            "يقع المقر الدائم لمنتدى الدول المصدرة للغاز حالياً في مدينة الدوحة عاصمة دولة قطر",
+                            "يقع المقر الدائم لمنتدى الدول المصدرة للغاز حالياً في مدينة طهران عاصمة إيران الإسلامية",
+                            "يقع المقر الدائم لمنتدى الدول المصدرة للغاز حالياً في مدينة موسكو عاصمة روسيا الاتحادية",
+                            "يقع المقر الدائم لمنتدى الدول المصدرة للغاز حالياً في مدينة أبوظبي عاصمة دولة الإمارات"
+                        ],
+                        correctIndex: 0,
+                        explanation: "المقر الدائم لمنتدى الدول المصدرة للغاز يقع في الدوحة، قطر، منذ عام 2008م."
+                    },
+                    {
+                        text: "ما الفرق الجوهري بين منتدى الدول المصدرة للغاز ومنظمة أوبك؟",
+                        options: [
+                            "منتدى الغاز يفتقد القدرة المباشرة على ضبط الأسعار عبر حصص الإنتاج مثل أوبك بسبب خصائص سوق الغاز",
+                            "منتدى الغاز أكثر تأثيراً من أوبك في الأسواق العالمية بسبب سيطرته الكاملة على خطوط الأنابيب",
+                            "منتدى الغاز يضم دولاً أكثر من أوبك ويمتلك احتياطيات أكبر من جميع موارد الطاقة الأحفورية",
+                            "منتدى الغاز له صلاحيات قانونية ملزمة على الأعضاء بينما أوبك منظمة استشارية فقط وغير ملزمة"
+                        ],
+                        correctIndex: 0,
+                        explanation: "على عكس أوبك، يفتقد منتدى الدول المصدرة للغاز القدرة المباشرة على التحكم في الأسعار عبر حصص الإنتاج، بسبب طبيعة سوق الغاز وتكاليف النقل المرتفعة."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "الوحدة الرابعة: الغاز الصخري والابتكار التكنولوجي",
+                bloomLevel: "تحليل",
+                badge: "🔍",
+                emoji: "🔬",
+                contentType: "svg",
+                content: `
+                    <h3>📊 ثورة الغاز الصخري الأمريكي</h3>
+                    <div class="svg-container">
+                        <svg viewBox="0 0 700 450" xmlns="http://www.w3.org/2000/svg">
+                            <!-- خلفية -->
+                            <rect width="700" height="450" fill="#f1f8e9"/>
+                            
+                            <!-- العنوان -->
+                            <text x="350" y="40" text-anchor="middle" fill="#1b5e20" 
+                                  font-family="Cairo,sans-serif" font-size="24" font-weight="bold">
+                                مراحل تطور تقنية استخراج الغاز الصخري
+                            </text>
+                            
+                            <!-- المحور الزمني -->
+                            <line x1="80" y1="250" x2="620" y2="250" stroke="#2e7d32" stroke-width="4"/>
+                            
+                            <!-- 1947 -->
+                            <circle cx="120" cy="250" r="12" fill="#43a047"/>
+                            <text x="120" y="290" text-anchor="middle" font-family="Cairo" font-size="14" font-weight="bold">1947م</text>
+                            <text x="120" y="310" text-anchor="middle" font-family="Cairo" font-size="12">التكسير</text>
+                            <text x="120" y="325" text-anchor="middle" font-family="Cairo" font-size="12">الهيدروليكي</text>
+                            
+                            <!-- 1980s -->
+                            <circle cx="250" cy="250" r="12" fill="#66bb6a"/>
+                            <text x="250" y="290" text-anchor="middle" font-family="Cairo" font-size="14" font-weight="bold">1980م</text>
+                            <text x="250" y="310" text-anchor="middle" font-family="Cairo" font-size="12">التجارب في</text>
+                            <text x="250" y="325" text-anchor="middle" font-family="Cairo" font-size="12">تكساس</text>
+                            
+                            <!-- 1990s -->
+                            <circle cx="380" cy="250" r="12" fill="#81c784"/>
+                            <text x="380" y="290" text-anchor="middle" font-family="Cairo" font-size="14" font-weight="bold">1990م</text>
+                            <text x="380" y="310" text-anchor="middle" font-family="Cairo" font-size="12">الحفر الأفقي</text>
+                            <text x="380" y="325" text-anchor="middle" font-family="Cairo" font-size="12">المتقدم</text>
+                            
+                            <!-- 2008 -->
+                            <circle cx="510" cy="250" r="12" fill="#a5d6a7"/>
+                            <text x="510" y="290" text-anchor="middle" font-family="Cairo" font-size="14" font-weight="bold">2008م</text>
+                            <text x="510" y="310" text-anchor="middle" font-family="Cairo" font-size="12">الإنتاج</text>
+                            <text x="510" y="325" text-anchor="middle" font-family="Cairo" font-size="12">التجاري</text>
+                            
+                            <!-- مربعات المعلومات -->
+                            <rect x="50" y="80" width="150" height="80" fill="#fff" stroke="#2e7d32" stroke-width="2" rx="8"/>
+                            <text x="125" y="105" text-anchor="middle" font-family="Cairo" font-size="11" font-weight="bold">الابتكار التكنولوجي</text>
+                            <text x="125" y="125" text-anchor="middle" font-family="Cairo" font-size="10">تكييف التقنية مع</text>
+                            <text x="125" y="140" text-anchor="middle" font-family="Cairo" font-size="10">الصخر الزيتي الكثيف</text>
+                            
+                            <rect x="500" y="80" width="150" height="80" fill="#fff" stroke="#2e7d32" stroke-width="2" rx="8"/>
+                            <text x="575" y="105" text-anchor="middle" font-family="Cairo" font-size="11" font-weight="bold">التأثير العالمي</text>
+                            <text x="575" y="125" text-anchor="middle" font-family="Cairo" font-size="10">تغيير توازنات</text>
+                            <text x="575" y="140" text-anchor="middle" font-family="Cairo" font-size="10">أسواق الطاقة</text>
+                        </svg>
+                    </div>
+                `,
+                questions: [{
+                        text: "متى بدأ استخدام تقنية التكسير الهيدروليكي لأول مرة في صناعة النفط والغاز؟",
+                        options: [
+                            "بدأ استخدام تقنية التكسير الهيدروليكي لأول مرة في عام ألف وتسعمائة وسبعة وأربعين ميلادية",
+                            "بدأ استخدام تقنية التكسير الهيدروليكي لأول مرة في عام ألف وتسعمائة وستين ميلادية تقريباً",
+                            "بدأ استخدام تقنية التكسير الهيدروليكي لأول مرة في عام ألفين وثمانية ميلادية في الولايات المتحدة",
+                            "بدأ استخدام تقنية التكسير الهيدروليكي لأول مرة في عام ألف وتسعمائة وثمانين بولاية تكساس"
+                        ],
+                        correctIndex: 0,
+                        explanation: "كانت تقنية التكسير الهيدروليكي مستخدمة منذ عام 1947م، لكن تطبيقها على الصخر الزيتي استغرق عقوداً من التطوير."
+                    },
+                    {
+                        text: "ما التقنيتان الرئيسيتان اللتان أدتا لثورة الغاز الصخري في أمريكا؟",
+                        options: [
+                            "التكسير الهيدروليكي المحسّن للصخر الزيتي مع تقنية الحفر الأفقي المتطور في التسعينيات الميلادية",
+                            "الحفر العمودي التقليدي مع استخدام المواد الكيميائية الحديثة في معالجة الصخور فقط وحصراً",
+                            "التنقيب بالموجات الصوتية مع تقنيات الذكاء الاصطناعي في تحديد مواقع الاحتياطيات الصخرية الكبيرة",
+                            "الحفر البحري العميق مع استخدام الروبوتات الآلية في عمليات الاستخراج والمعالجة الأولية للغاز"
+                        ],
+                        correctIndex: 0,
+                        explanation: "التوصل إلى إتقان التكسير الهيدروليكي للصخر الزيتي جنباً إلى جنب مع الحفر الأفقي في أواخر التسعينيات أحدث الثورة."
+                    },
+                    {
+                        text: "متى أصبح تأثير الغاز الصخري ملحوظاً على إمدادات الطاقة الأمريكية؟",
+                        options: [
+                            "أصبح تأثير الغاز الصخري ملحوظاً على إمدادات الطاقة في الولايات المتحدة بدءاً من عام ألفين وثمانية",
+                            "أصبح تأثير الغاز الصخري ملحوظاً على إمدادات الطاقة في الولايات المتحدة منذ عام ألف وتسعمائة وسبعة وأربعين",
+                            "أصبح تأثير الغاز الصخري ملحوظاً على إمدادات الطاقة في الولايات المتحدة في أوائل الثمانينيات الميلادية",
+                            "أصبح تأثير الغاز الصخري ملحوظاً على إمدادات الطاقة في الولايات المتحدة في منتصف التسعينيات فقط"
+                        ],
+                        correctIndex: 0,
+                        explanation: "في عام 2008م بدأ تأثير ثورة الغاز الصخري على إمدادات الطاقة في الولايات المتحدة يصبح ملحوظاً وواضحاً."
+                    },
+                    {
+                        text: "كيف أثر الغاز الصخري على الاقتصاد السياسي العالمي للطاقة؟",
+                        options: [
+                            "غيّر توازنات القوى في أسواق الطاقة وقلل اعتماد أمريكا على واردات الغاز من الدول الأخرى",
+                            "لم يكن له تأثير كبير على الأسواق العالمية لأن إنتاجه محصور في الولايات المتحدة فقط",
+                            "أدى إلى احتكار أمريكي كامل لسوق الغاز العالمي وإفلاس جميع المنتجين التقليديين للغاز الطبيعي",
+                            "تسبب في ارتفاع كبير في أسعار الطاقة عالمياً بسبب ارتفاع تكاليف الإنتاج والاستخراج المعقدة"
+                        ],
+                        correctIndex: 0,
+                        explanation: "ثورة الغاز الصخري غيّرت من توازنات القوى في أسواق الطاقة العالمية، وجعلت الولايات المتحدة أقل اعتماداً على واردات الطاقة."
+                    },
+                    {
+                        text: "ما المقصود بمصطلح الابتكار التكنولوجي في سياق صناعة الطاقة؟",
+                        options: [
+                            "تطوير منتجات أو عمليات إنتاج جديدة أو محسنة بشكل كبير لتحسين كفاءة استخراج واستخدام الطاقة",
+                            "استيراد التقنيات الجاهزة من الدول المتقدمة دون إجراء أي تعديلات أو تطويرات محلية عليها إطلاقاً",
+                            "الاعتماد الكامل على الطرق التقليدية القديمة في الإنتاج مع رفض التغيير والتحديث بشكل قاطع",
+                            "شراء براءات الاختراع من الشركات الكبرى واستخدامها كما هي دون محاولة التطوير أو التحسين المستمر"
+                        ],
+                        correctIndex: 0,
+                        explanation: "الابتكار التكنولوجي يعني تنفيذ عملية إنتاج أو منتج جديد أو محسن بدرجة كبيرة، كما حدث في تطوير تقنيات الغاز الصخري."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "الوحدة الخامسة: حدود تأثير المنتدى في الأسواق",
+                bloomLevel: "تقييم",
+                badge: "⚖️",
+                emoji: "⭐",
+                contentType: "table",
+                content: `
+                    <h3>📊 مقارنة بين منتدى الدول المصدرة للغاز ومنظمة أوبك</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>وجه المقارنة</th>
+                                <th>منتدى الدول المصدرة للغاز</th>
+                                <th>منظمة أوبك</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>القدرة على ضبط الأسعار</strong></td>
+                                <td>محدودة بسبب طبيعة سوق الغاز المناطقي</td>
+                                <td>قوية عبر آلية حصص الإنتاج</td>
+                            </tr>
+                            <tr>
+                                <td><strong>تكاليف النقل</strong></td>
+                                <td>عالية جداً (أنابيب أو الغاز المسال)</td>
+                                <td>منخفضة نسبياً (ناقلات النفط)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>طبيعة السوق</strong></td>
+                                <td>مناطقي (إقليمي)</td>
+                                <td>عالمي موحد</td>
+                            </tr>
+                            <tr>
+                                <td><strong>آلية التسعير</strong></td>
+                                <td>متنوعة: ربط بالنفط أو العرض والطلب</td>
+                                <td>موحدة عالمياً</td>
+                            </tr>
+                            <tr>
+                                <td><strong>المرونة</strong></td>
+                                <td>عالية (بدائل متعددة للطاقة)</td>
+                                <td>منخفضة نسبياً</td>
+                            </tr>
+                            <tr>
+                                <td><strong>التأثير السياسي</strong></td>
+                                <td>محدود</td>
+                                <td>قوي ومباشر</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `,
+                questions: [{
+                        text: "لماذا يفتقد منتدى الدول المصدرة للغاز القدرة المباشرة على التحكم في الأسعار؟",
+                        options: [
+                            "بسبب التكاليف المرتفعة للنقل والطبيعة المناطقية للسوق وتعدد آليات التسعير بين المناطق المختلفة عالمياً",
+                            "بسبب قلة عدد الدول الأعضاء في المنتدى مقارنة بمنظمة أوبك وضعف الإرادة السياسية للتعاون",
+                            "بسبب سيطرة الشركات الخاصة على قطاع الغاز دون تدخل حكومي ملموس في معظم الدول المنتجة",
+                            "بسبب المنافسة الشديدة من مصادر الطاقة المتجددة التي تفوقت على الغاز في جميع الأسواق العالمية"
+                        ],
+                        correctIndex: 0,
+                        explanation: "التكاليف المرتفعة لنقل الغاز، والطبيعة المناطقية للسوق، وتعدد آليات التسعير تجعل من الصعب على المنتدى التحكم المباشر في الأسعار كما تفعل أوبك."
+                    },
+                    {
+                        text: "ما الفارق الأساسي بين سوق الغاز وسوق النفط من حيث الطبيعة الجغرافية؟",
+                        options: [
+                            "سوق الغاز مناطقي ومقسم جغرافياً بينما سوق النفط عالمي موحد بأسعار متقاربة في كل العالم",
+                            "سوق الغاز عالمي تماماً مثل النفط ولا توجد فروقات جغرافية مؤثرة على الأسعار بين المناطق",
+                            "سوق الغاز أكثر عالمية من النفط بسبب سهولة النقل عبر الأنابيب بين جميع القارات دون تكلفة",
+                            "سوق الغاز محلي بحت ولا يتم التبادل التجاري الدولي بينما النفط يُتداول عالمياً بشكل حصري"
+                        ],
+                        correctIndex: 0,
+                        explanation: "لا يوجد سعر عالمي موحد للغاز، فالسوق مناطقي بسبب تكاليف النقل العالية، بينما سوق النفط عالمي بأسعار متقاربة."
+                    },
+                    {
+                        text: "ما الدور الذي يمكن أن يلعبه منتدى الدول المصدرة للغاز في المستقبل؟",
+                        options: [
+                            "تعزيز التعاون وتبادل الخبرات بين الدول الأعضاء والمساهمة في استقرار الأسواق دون احتكار الأسعار بشكل مباشر",
+                            "السيطرة الكاملة على أسعار الغاز العالمية ومنع أي دولة غير عضو من التأثير في الأسواق العالمية",
+                            "إنشاء احتكار عالمي مماثل لأوبك والتحكم في حصص الإنتاج بشكل صارم وملزم لجميع الدول الأعضاء",
+                            "الانسحاب التدريجي من السوق لصالح الطاقة المتجددة وإلغاء جميع الأنشطة التجارية المتعلقة بالغاز الطبيعي"
+                        ],
+                        correctIndex: 0,
+                        explanation: "دور المنتدى المستقبلي يتمثل في تعزيز التعاون، تبادل الخبرات، والمساهمة في استقرار السوق، وليس احتكار الأسعار."
+                    },
+                    {
+                        text: "كيف يمكن تقييم موقف السعودية من خفض إنتاج النفط عام 2014م؟",
+                        options: [
+                            "فضّلت السعودية الحفاظ على حصتها في السوق على زيادة الإيرادات قصيرة الأجل لحماية مكانتها الاستراتيجية",
+                            "اختارت السعودية خفض الإنتاج بشكل كبير لرفع الأسعار وزيادة الإيرادات الفورية دون النظر للمستقبل",
+                            "قررت السعودية الانسحاب الكامل من منظمة أوبك والعمل بشكل منفرد في الأسواق العالمية للنفط",
+                            "اتخذت السعودية قراراً بالتوقف التام عن إنتاج النفط والتحول الفوري إلى مصادر الطاقة المتجددة"
+                        ],
+                        correctIndex: 0,
+                        explanation: "رجحت السعودية كفة حصتها في السوق على زيادة الإيرادات قصيرة الأجل، وهو قرار استراتيجي طويل الأمد."
+                    },
+                    {
+                        text: "ما أهم العوامل المؤثرة في أسعار الغاز العالمية حسب تحليل الوحدة؟",
+                        options: [
+                            "تقلبات العرض والطلب، النمو الاقتصادي، عدد مرافئ استلام الغاز المسال، والتفاوض بين المصدرين والمستهلكين",
+                            "قرارات منتدى الدول المصدرة للغاز الملزمة فقط دون أي تأثير للعوامل الاقتصادية الأخرى في الأسواق",
+                            "أسعار النفط فقط حيث يرتبط سعر الغاز ارتباطاً تاماً بأسعار النفط في جميع الأسواق دون استثناء",
+                            "سياسات الطاقة المتجددة في الدول الأوروبية حصراً دون تأثير لباقي العوامل الاقتصادية والجيوسياسية العالمية"
+                        ],
+                        correctIndex: 0,
+                        explanation: "أسعار الغاز محكومة بتقلبات العرض والطلب، النمو الاقتصادي، زيادة عدد مرافئ الغاز المسال، والتفاوض بين المصدرين والمستهلكين."
+                    }
+                ]
+            }
+        ];
+
+        // ==================== دوال عرض الأقسام ====================
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            const section = document.getElementById(id);
+            if (section) {
+                section.style.display = 'block';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // ==================== زر البداية ====================
+        document.getElementById('startBtn').addEventListener('click', function() {
+            const name = document.getElementById('studentName').value.trim();
+            const grade = document.getElementById('studentGrade').value.trim();
+
+            if (!name || !grade) {
+                document.getElementById('errorMsg').style.display = 'block';
+                return;
+            }
+
+            document.getElementById('errorMsg').style.display = 'none';
+            appState.studentName = name;
+            appState.studentGrade = grade;
+            appState.startTime = Date.now();
+
+            initializeUnits();
+            showUnit(0);
+        });
+
+        // ==================== إنشاء الوحدات ديناميكياً ====================
+        function initializeUnits() {
+            const container = document.getElementById('unitsContainer');
+            container.innerHTML = '';
+
+            units.forEach((unit, unitIndex) => {
+                const unitDiv = document.createElement('div');
+                unitDiv.className = 'section';
+                unitDiv.id = `unit${unitIndex}Section`;
+
+                unitDiv.innerHTML = `
+                    <div class="container">
+                        <div class="unit-header">
+                            <span class="unit-badge">${unit.badge}</span>
+                            <h1 class="unit-title">${unit.title}</h1>
+                            <p class="unit-subtitle">مستوى بلوم: ${unit.bloomLevel}</p>
+                        </div>
+                        
+                        <div class="content-box">
+                            <h3>${unit.emoji} ${unit.contentType === 'text' ? 'اقرأ النص التالي' : 
+                                 unit.contentType === 'svg' ? 'تأمّل الشكل البياني' : 
+                                 'ادرس الجدول التالي'}</h3>
+                            
+                            ${unit.contentType === 'text' ? 
+                                `<div class="text-content">${unit.content}</div>` :
+                              `<div>${unit.content}</div>`
+                            }
+                            
+                            <div style="text-align: center; margin-top: 25px;">
+                                <button class="btn-secondary" onclick="startUnitQuestions(${unitIndex})">
+                                    ابدأ الأسئلة ▶
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="questionsContainer${unitIndex}"></div>
+                        
+                        <div class="navigation-buttons">
+                            <button class="btn-secondary" id="nextQuestionBtn${unitIndex}" 
+                                    onclick="nextQuestion(${unitIndex})">
+                                السؤال التالي ⬅
+                            </button>
+                            <button class="btn-secondary" id="nextUnitBtn${unitIndex}" 
+                                    onclick="nextUnit(${unitIndex})">
+                                ${unitIndex < 4 ? 'الوحدة التالية ⬅' : 'إنهاء وعرض النتيجة 🎉'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(unitDiv);
+            });
+        }
+
+        // ==================== عرض وحدة ====================
+        function showUnit(unitIndex) {
+            appState.currentUnit = unitIndex;
+            appState.currentQuestion = 0;
+            appState.answeredInUnit = 0;
+            showSection(`unit${unitIndex}Section`);
+        }
+
+        // ==================== بدء أسئلة الوحدة ====================
+        function startUnitQuestions(unitIndex) {
+            showQuestion(unitIndex, 0);
+        }
+
+        // ==================== عرض سؤال ====================
+        function showQuestion(unitIndex, questionIndex) {
+            const unit = units[unitIndex];
+            const question = unit.questions[questionIndex];
+            const container = document.getElementById(`questionsContainer${unitIndex}`);
+
+            const shuffled = shuffleOptions(question);
+
+            let html = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="badge">${unit.badge} ${unit.bloomLevel}</span>
+                        <span class="q-number">سؤال ${appState.answers.length + 1} / 25</span>
+                    </div>
+                    <div class="question-text">${question.text}</div>
+                    <div class="options">
+            `;
+
+            shuffled.forEach((opt, idx) => {
+                html += `
+                    <button class="option-btn" data-correct="${opt.isCorrect}" 
+                            onclick="selectAnswer(${unitIndex}, ${questionIndex}, ${opt.isCorrect}, '${escape(opt.text)}', '${escape(question.explanation)}')">
+                        <span>${String.fromCharCode(65 + idx)}. ${opt.text}</span>
+                    </button>
+                `;
+            });
+
+            html += `
+                    </div>
+                    <div id="feedback${unitIndex}-${questionIndex}"></div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+
+            document.getElementById(`nextQuestionBtn${unitIndex}`).style.display = 'none';
+            document.getElementById(`nextUnitBtn${unitIndex}`).style.display = 'none';
+
+            window.scrollTo(0, document.querySelector('.question-card').offsetTop - 20);
+        }
+
+        // ==================== خلط الخيارات ====================
+        function shuffleOptions(question) {
+            const combined = question.options.map((opt, idx) => ({
+                text: opt,
+                isCorrect: idx === question.correctIndex
+            }));
+
+            for (let i = combined.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [combined[i], combined[j]] = [combined[j], combined[i]];
+            }
+
+            return combined;
+        }
+
+        // ==================== اختيار إجابة ====================
+        function selectAnswer(unitIndex, questionIndex, isCorrect, selectedText, explanation) {
+            selectedText = unescape(selectedText);
+            explanation = unescape(explanation);
+
+            appState.answers.push({
+                unit: unitIndex + 1,
+                question: questionIndex + 1,
+                selected: selectedText,
+                correct: isCorrect
+            });
+
+            if (isCorrect) {
+                appState.score += 4;
+            }
+
+            appState.answeredInUnit++;
+            appState.currentQuestion++;
+
+            const feedback = document.getElementById(`feedback${unitIndex}-${questionIndex}`);
+            feedback.style.display = 'block';
+            feedback.className = isCorrect ? 'feedback-correct' : 'feedback-wrong';
+            feedback.innerHTML = `
+                ${isCorrect ? '✅ <strong>إجابة صحيحة!</strong>' : '❌ <strong>إجابة خاطئة</strong>'}
+                <div class="feedback-explanation">${explanation}</div>
+            `;
+
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.correct === 'true') {
+                    btn.classList.add('correct');
+                } else if (btn.dataset.correct === 'false' && !isCorrect) {
+                    const clickedBtn = Array.from(document.querySelectorAll('.option-btn'))
+                        .find(b => b.querySelector('span').textContent.includes(selectedText));
+                    if (btn === clickedBtn) {
+                        btn.classList.add('wrong');
+                    }
+                }
+            });
+
+            setTimeout(() => {
+                if (appState.answeredInUnit < 5) {
+                    document.getElementById(`nextQuestionBtn${unitIndex}`).style.display = 'inline-block';
+                } else {
+                    document.getElementById(`nextUnitBtn${unitIndex}`).style.display = 'inline-block';
+                }
+            }, 800);
+        }
+
+        // ==================== السؤال التالي ====================
+        function nextQuestion(unitIndex) {
+            if (appState.currentQuestion < 5) {
+                showQuestion(unitIndex, appState.currentQuestion);
+            }
+        }
+
+        // ==================== الوحدة التالية ====================
+        function nextUnit(unitIndex) {
+            appState.currentQuestion = 0;
+            appState.answeredInUnit = 0;
+
+            if (unitIndex < 4) {
+                showUnit(unitIndex + 1);
+            } else {
+                showResults();
+            }
+        }
+
+        // ==================== عرض النتائج ====================
+        function showResults() {
+            const endTime = Date.now();
+            const duration = Math.round((endTime - appState.startTime) / 1000 / 60);
+            const percentage = Math.round((appState.score / 100) * 100);
+            const correctCount = appState.answers.filter(a => a.correct).length;
+            const wrongCount = 25 - correctCount;
+            const grade = getGradeLabel(percentage);
+
+            document.getElementById('finalScore').textContent = `${appState.score} / 100`;
+            document.getElementById('finalPercentage').textContent = `${percentage}%`;
+            document.getElementById('finalGrade').innerHTML = `${grade.label} ${grade.emoji}`;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('wrongCount').textContent = wrongCount;
+            document.getElementById('timeTaken').textContent = `${duration} دقيقة`;
+
+            saveResult();
+            showSection('resultSection');
+
+            setTimeout(() => {
+                generateCertificate();
+            }, 500);
+        }
+
+        // ==================== توليد الشهادة ====================
+        function generateCertificate() {
+            const canvas = document.getElementById('certificateCanvas');
+            if (!canvas) return;
+
+            canvas.width = 900;
+            canvas.height = 640;
+            const ctx = canvas.getContext('2d');
+
+            const bgGrad = ctx.createLinearGradient(0, 0, 900, 640);
+            bgGrad.addColorStop(0, '#fffde7');
+            bgGrad.addColorStop(0.5, '#f9fbe7');
+            bgGrad.addColorStop(1, '#fff8e1');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 900, 640);
+
+            ctx.strokeStyle = '#b8860b';
+            ctx.lineWidth = 12;
+            ctx.strokeRect(18, 18, 864, 604);
+            ctx.strokeStyle = '#2e7d32';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(28, 28, 844, 584);
+
+            ctx.fillStyle = '#b8860b';
+            ctx.font = 'bold 36px "Cairo", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('🎓 شهادة إنجاز أكاديمي', 450, 120);
+
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(200, 135);
+            ctx.lineTo(700, 135);
+            ctx.stroke();
+
+            ctx.fillStyle = '#4a4a4a';
+            ctx.font = '18px "Cairo", sans-serif';
+            ctx.fillText('تُمنح هذه الشهادة إلى', 450, 180);
+
+            ctx.fillStyle = '#1b5e20';
+            ctx.font = 'bold 32px "Cairo", serif';
+            ctx.fillText(appState.studentName, 450, 230);
+
+            const nameWidth = ctx.measureText(appState.studentName).width;
+            ctx.strokeStyle = '#2e7d32';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(450 - nameWidth / 2 - 20, 240);
+            ctx.lineTo(450 + nameWidth / 2 + 20, 240);
+            ctx.stroke();
+
+            ctx.fillStyle = '#555';
+            ctx.font = '17px "Cairo", sans-serif';
+            ctx.fillText(`الشعبة: ${appState.studentGrade}`, 450, 270);
+
+            ctx.fillStyle = '#333';
+            ctx.font = '16px "Cairo", sans-serif';
+            ctx.fillText('لإتمامه/ها النشاط التعليمي:', 450, 300);
+            ctx.fillText('أسواق الغاز الدولية ومنتدى الدول المصدرة للغاز', 450, 325);
+
+            const pct = Math.round((appState.score / 100) * 100);
+            ctx.fillStyle = '#b8860b';
+            ctx.font = 'bold 28px "Cairo", serif';
+            ctx.fillText(`${appState.score} / 100 درجة (${pct}%)`, 450, 375);
+
+            const grade = getGradeLabel(pct);
+            ctx.fillStyle = '#2e7d32';
+            ctx.font = 'bold 22px "Cairo", serif';
+            ctx.fillText(`${grade.label} ${grade.emoji}`, 450, 415);
+
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(80, 440);
+            ctx.lineTo(820, 440);
+            ctx.stroke();
+
+            ctx.fillStyle = '#1b5e20';
+            ctx.font = 'bold 15px "Cairo", sans-serif';
+            ctx.fillText('🎓 مدرسة محمد بن راشد الحلقة الثالثة – بنين – دبي', 450, 475);
+
+            ctx.fillStyle = '#333';
+            ctx.font = '14px "Cairo", sans-serif';
+            ctx.fillText('المعلم', 250, 515);
+            ctx.beginPath();
+            ctx.moveTo(160, 530);
+            ctx.lineTo(340, 530);
+            ctx.stroke();
+            ctx.font = 'bold 14px "Cairo", sans-serif';
+            ctx.fillText('رائد السقار', 250, 550);
+
+            ctx.font = '14px "Cairo", sans-serif';
+            ctx.fillText('مدير المدرسة', 650, 515);
+            ctx.beginPath();
+            ctx.moveTo(560, 530);
+            ctx.lineTo(740, 530);
+            ctx.stroke();
+            ctx.font = 'bold 14px "Cairo", sans-serif';
+            ctx.fillText('عبدالله علي عيسى', 650, 550);
+
+            ctx.save();
+            ctx.translate(450, 520);
+            ctx.beginPath();
+            ctx.arc(0, 0, 38, 0, Math.PI * 2);
+            ctx.strokeStyle = '#2e7d32';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.font = '28px serif';
+            ctx.fillText('✓', 0, 10);
+            ctx.restore();
+
+            ctx.fillStyle = '#888';
+            ctx.font = '13px "Cairo", sans-serif';
+            const today = new Date().toLocaleDateString('ar-AE');
+            ctx.fillText(today, 450, 600);
+
+            canvas.style.display = 'block';
+            document.getElementById('downloadCertBtn').style.display = 'inline-block';
+        }
+
+        // ==================== تحميل الشهادة ====================
+        document.getElementById('downloadCertBtn').addEventListener('click', function() {
+            const canvas = document.getElementById('certificateCanvas');
+            const link = document.createElement('a');
+            link.download = `شهادة_${appState.studentName}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+        });
+
+        // ==================== التقييم ====================
+        function getGradeLabel(pct) {
+            if (pct >= 90) return {
+                label: 'ممتاز',
+                emoji: '🌟'
+            };
+            if (pct >= 80) return {
+                label: 'جيد جداً',
+                emoji: '⭐'
+            };
+            if (pct >= 70) return {
+                label: 'جيد',
+                emoji: '✅'
+            };
+            if (pct >= 60) return {
+                label: 'مقبول',
+                emoji: '🔵'
+            };
+            return {
+                label: 'يحتاج تحسين',
+                emoji: '🔴'
+            };
+        }
+
+        // ==================== حفظ النتيجة ====================
+        function saveResult() {
+            const results = JSON.parse(localStorage.getItem('lmsResults') || '[]');
+            const pct = Math.round((appState.score / 100) * 100);
+
+            results.push({
+                name: appState.studentName,
+                grade: appState.studentGrade,
+                score: appState.score,
+                percentage: pct,
+                level: getGradeLabel(pct).label,
+                date: new Date().toLocaleDateString('ar-AE'),
+                timestamp: Date.now()
+            });
+
+            localStorage.setItem('lmsResults', JSON.stringify(results));
+        }
+
+        // ==================== لوحة المعلم ====================
+        function showTeacherDashboard() {
+            const results = JSON.parse(localStorage.getItem('lmsResults') || '[]');
+
+            if (results.length === 0) {
+                alert('لا توجد بيانات حتى الآن');
+                return;
+            }
+
+            const totalStudents = results.length;
+            const avgScore = Math.round(results.reduce((sum, r) => sum + r.score, 0) / totalStudents);
+            const maxScore = Math.max(...results.map(r => r.score));
+            const passRate = Math.round((results.filter(r => r.percentage >= 60).length / totalStudents) * 100);
+
+            document.getElementById('dashboardStats').innerHTML = `
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${totalStudents}</div>
+                    <div class="dashboard-stat-label">إجمالي الطلاب</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${avgScore}</div>
+                    <div class="dashboard-stat-label">متوسط الدرجات</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${maxScore}</div>
+                    <div class="dashboard-stat-label">أعلى درجة</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${passRate}%</div>
+                    <div class="dashboard-stat-label">نسبة النجاح</div>
+                </div>
+            `;
+
+            let tableHTML = '';
+            results.reverse().forEach((r, idx) => {
+                tableHTML += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${r.name}</td>
+                        <td>${r.grade}</td>
+                        <td>${r.score}</td>
+                        <td>${r.percentage}%</td>
+                        <td>${r.level}</td>
+                        <td>${r.date}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('studentsTableBody').innerHTML = tableHTML;
+            showSection('teacherSection');
+        }
+
+        // ==================== مسح البيانات ====================
+        function clearAllData() {
+            if (confirm('هل أنت متأكد من مسح جميع البيانات؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                localStorage.removeItem('lmsResults');
+                alert('تم مسح جميع البيانات بنجاح');
+                location.reload();
+            }
+        }
+
+        // ==================== دوال مساعدة ====================
+        function escape(str) {
+            return str.replace(/'/g, "\\'").replace(/"/g, '\\"');
+        }
+
+        function unescape(str) {
+            return str.replace(/\\'/g, "'").replace(/\\"/g, '"');
+        }
+    </script>
+
+</body>
+
+</html>
+```
